@@ -17,41 +17,62 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      )
     )
   );
   self.clients.claim();
 });
 
+// Offline support fetch handler
 self.addEventListener('fetch', (e) => {
-  if (e.request.url.includes('supabase.co')) return;
+  if (e.request.url.includes('supabase.co') || e.request.method !== 'GET') return;
+
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          const resClone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
   e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        const resClone = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+    caches.match(e.request).then((cached) => {
+      if (cached) return cached;
+
+      return fetch(e.request).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const resClone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
+        }
         return res;
-      })
-      .catch(() => caches.match(e.request))
+      });
+    })
   );
 });
 
 // Background Sync Listener
-self.addEventListener('sync', event => {
+self.addEventListener('sync', (event) => {
   if (event.tag === 'milkcount-customer-sync') {
     event.waitUntil(Promise.resolve());
   }
 });
 
 // Periodic Background Sync Listener
-self.addEventListener('periodicsync', event => {
+self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'milkcount-customer-periodic') {
     event.waitUntil(Promise.resolve());
   }
 });
 
 // Push Notifications Listener
-self.addEventListener('push', event => {
+self.addEventListener('push', (event) => {
   const title = 'MilkCount - పాల లెక్కలు';
   const options = {
     body: event.data ? event.data.text() : 'మీ పాల డెలివరీ అప్‌డేట్ వచ్చింది!',
@@ -59,26 +80,4 @@ self.addEventListener('push', event => {
     badge: './logo-192.png'
   };
   event.waitUntil(self.registration.showNotification(title, options));
-});
-
-// offline saport fetch cached
-self.addEventListener('fetch', (e) => {
-  if (e.request.url.includes('supabase.co') || e.request.method !== 'GET') return;
-
-  if (e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request).catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
-
-  e.respondWith(
-    caches.match(e.request).then((cached) => {
-      return cached || fetch(e.request).then((res) => {
-        const resClone = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));
-        return res;
-      });
-    })
-  );
 });

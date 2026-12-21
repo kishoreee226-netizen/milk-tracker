@@ -1,4 +1,4 @@
-const CACHE_NAME = 'milkcount-v16.9';
+const CACHE_NAME = 'milkcount-v2';
 const ASSETS = [
   './',
   './index.html',

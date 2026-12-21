@@ -699,10 +699,21 @@
               <span>పాలు తీసుకున్న రోజులు (Delivered):</span>
               <span id="billDeliveredDays" class="font-medium text-emerald-600">0 రోజులు</span>
             </div>
-            <div class="flex justify-between text-slate-600">
+           <div class="flex justify-between text-slate-600">
               <span>సెలవులు / వద్దన్న రోజులు (Skipped):</span>
               <span id="billSkippedDays" class="font-medium text-rose-600">0 రోజులు</span>
             </div>
+
+            <!-- కొత్తగా చేర్చిన 2 వరుసలు -->
+            <div class="flex justify-between text-slate-600">
+              <span>అదనపు పాలు తీసుకున్న రోజులు (Extra Days):</span>
+              <span id="billExtraDaysCount" class="font-medium text-indigo-600">0 రోజులు</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>నాణ్యత / సమస్యల నోట్స్ (Quality Notes):</span>
+              <span id="billQualityNotesCount" class="font-medium text-amber-600">0 నోట్స్</span>
+            </div>
+
             <div id="billMorningRow" class="flex justify-between text-slate-600">
               <span>🌅 ఉదయం పాలు (<span id="billMorningTypeLabel">Buffalo</span>):</span>
               <span id="billMorningSummary" class="font-bold text-slate-800">0.0 L (₹0)</span>
@@ -3630,10 +3641,11 @@ function applyShiftTicksToCalendarGrid(year, month, daysInMonth, now, userRegDat
           }
         });
       }
-      
-    
-      // 2. Shift-wise bill calculation
+
+      // 2. Shift-wise bill calculation (Including Extra Days & Quality Notes Count)
       let mDays = 0, eDays = 0, bothDays = 0, skipDays = 0, totM = 0, totE = 0;
+      let extraDaysBoth = 0, extraDaysMorning = 0, extraDaysEvening = 0;
+
       for (let d = 1; d <= daysInMonth; d++) {
         const cDate = new Date(year, month, d);
         const rec = monthRecords[d];
@@ -3641,8 +3653,21 @@ function applyShiftTicksToCalendarGrid(year, month, daysInMonth, now, userRegDat
           if (rec.status === 'delivered' && rec.liters > 0 && cDate <= now) {
             const m = rec.morning_qty !== undefined ? parseFloat(rec.morning_qty) : rec.liters;
             const e = rec.evening_qty !== undefined ? parseFloat(rec.evening_qty) : 0;
-            bothDays++; if (m > 0) { mDays++; totM += m; } if (e > 0) { eDays++; totE += e; }
-          } else if (rec.status === 'skipped') skipDays++;
+            bothDays++;
+            if (m > 0) {
+              mDays++;
+              totM += m;
+              if (m > morningQuota) extraDaysMorning++;
+            }
+            if (e > 0) {
+              eDays++;
+              totE += e;
+              if (e > eveningQuota) extraDaysEvening++;
+            }
+            if ((m + e) > defaultDailyQuota) extraDaysBoth++;
+          } else if (rec.status === 'skipped') {
+            skipDays++;
+          }
         } else if (cDate <= now && cDate >= userRegDate && isAutoModeOnDate(cDate)) {
           bothDays++;
           if (morningQuota > 0) { mDays++; totM += morningQuota; }
@@ -3650,16 +3675,32 @@ function applyShiftTicksToCalendarGrid(year, month, daysInMonth, now, userRegDat
         }
       }
 
+      // Quality Notes Count లెక్కింపు
+      const combinedNotes = Object.assign({}, getMonthQualityNotes(year, month));
+      Object.keys(monthRecords).forEach(function(dKey) {
+        if (monthRecords[dKey] && monthRecords[dKey].quality_note) {
+          combinedNotes[dKey] = monthRecords[dKey].quality_note;
+        }
+      });
+      const qualityNotesCount = Object.keys(combinedNotes).filter(function(k) {
+        return Boolean(combinedNotes[k]);
+      }).length;
+
+      const qCountEl = document.getElementById('billQualityNotesCount');
+      if (qCountEl) qCountEl.innerText = qualityNotesCount + ' నోట్స్';
+
       const mBill = Math.round(totM * morningRate), eBill = Math.round(totE * eveningRate);
       const mInfo = getMilkmanProfile('morning'), eInfo = getMilkmanProfile('evening');
       const bannerEl = document.getElementById('activeBillVendorBanner');
       const mRow = document.getElementById('billMorningRow'), eRow = document.getElementById('billEveningRow');
+      const extraCountEl = document.getElementById('billExtraDaysCount');
 
       if (activeBillFilter === 'morning') {
         currentCalculatedBill = mBill;
         if (bannerEl) bannerEl.innerHTML = '<span>🌅 ఉదయం పాలబ్బాయి: <strong>' + (mInfo.name || mInfo.phone || 'Not Set') + '</strong></span><span>Morning Only</span>';
         if (mRow) mRow.style.display = 'flex'; if (eRow) eRow.style.display = 'none';
         document.getElementById('billDeliveredDays').innerText = mDays + ' రోజులు';
+        if (extraCountEl) extraCountEl.innerText = extraDaysMorning + ' రోజులు';
         document.getElementById('billTotalLiters').innerText = totM.toFixed(1) + ' L';
         document.getElementById('billFinalAmount').innerText = mBill.toLocaleString('en-IN');
       } else if (activeBillFilter === 'evening') {
@@ -3667,6 +3708,7 @@ function applyShiftTicksToCalendarGrid(year, month, daysInMonth, now, userRegDat
         if (bannerEl) bannerEl.innerHTML = '<span>🌇 సాయంత్రం పాలబ్బాయి: <strong>' + (eInfo.name || eInfo.phone || 'Not Set') + '</strong></span><span>Evening Only</span>';
         if (mRow) mRow.style.display = 'none'; if (eRow) eRow.style.display = 'flex';
         document.getElementById('billDeliveredDays').innerText = eDays + ' రోజులు';
+        if (extraCountEl) extraCountEl.innerText = extraDaysEvening + ' రోజులు';
         document.getElementById('billTotalLiters').innerText = totE.toFixed(1) + ' L';
         document.getElementById('billFinalAmount').innerText = eBill.toLocaleString('en-IN');
       } else {
@@ -3675,6 +3717,7 @@ function applyShiftTicksToCalendarGrid(year, month, daysInMonth, now, userRegDat
         if (bannerEl) bannerEl.innerHTML = '<span>👤 పాలబ్బాయి: <strong>' + vLbl + '</strong></span><span>Both Shifts</span>';
         if (mRow) mRow.style.display = 'flex'; if (eRow) eRow.style.display = 'flex';
         document.getElementById('billDeliveredDays').innerText = bothDays + ' రోజులు';
+        if (extraCountEl) extraCountEl.innerText = extraDaysBoth + ' రోజులు';
         document.getElementById('billTotalLiters').innerText = (totM + totE).toFixed(1) + ' L';
         document.getElementById('billFinalAmount').innerText = (mBill + eBill).toLocaleString('en-IN');
       }
@@ -3717,6 +3760,7 @@ function applyShiftTicksToCalendarGrid(year, month, daysInMonth, now, userRegDat
       const daysInMonth = new Date(year, month + 1, 0).getDate(), now = new Date();
       const reg = currentUser.created_at ? new Date(currentUser.created_at) : new Date(0); reg.setHours(0, 0, 0, 0);
       let mD = 0, eD = 0, bD = 0, sD = 0, tM = 0, tE = 0;
+      const skippedDates = [], extraDays = [];
       for (let d = 1; d <= daysInMonth; d++) {
         const cDate = new Date(year, month, d), rec = monthRecords[d];
         if (rec) {
@@ -3724,7 +3768,13 @@ function applyShiftTicksToCalendarGrid(year, month, daysInMonth, now, userRegDat
             const m = rec.morning_qty !== undefined ? parseFloat(rec.morning_qty) : rec.liters;
             const e = rec.evening_qty !== undefined ? parseFloat(rec.evening_qty) : 0;
             bD++; if (m > 0) { mD++; tM += m; } if (e > 0) { eD++; tE += e; }
-          } else if (rec.status === 'skipped') sD++;
+            const qty = activeBillFilter === 'morning' ? m : activeBillFilter === 'evening' ? e : m + e;
+            const quota = activeBillFilter === 'morning' ? morningQuota : activeBillFilter === 'evening' ? eveningQuota : defaultDailyQuota;
+            if (qty > quota) extraDays.push({ day: d, qty, extra: qty - quota });
+          } else if (rec.status === 'skipped') {
+            sD++;
+            skippedDates.push(d);
+          }
         } else if (cDate <= now && cDate >= reg && isAutoModeOnDate(cDate)) {
           bD++; if (morningQuota > 0) { mD++; tM += morningQuota; } if (eveningQuota > 0) { eD++; tE += eveningQuota; }
         }
@@ -3736,7 +3786,19 @@ function applyShiftTicksToCalendarGrid(year, month, daysInMonth, now, userRegDat
       } else if (activeBillFilter === 'evening') {
         title = '🌇 *సాయంత్రం పాల బిల్లు* 🌇'; details = '✅ *రోజులు:* ' + eD + '\n🥛 *రకం:* ' + eveningMilkType + ' (₹' + eveningRate + '/L)\n🍶 *లీటర్లు:* ' + tE.toFixed(1) + ' L\n💵 *సాయంత్రం బిల్లు: ₹' + eB + '*'; target = getMilkmanProfile('evening');
       }
-      const msg = encodeURIComponent(title + '\n-------------------------------------\n👤 *కస్టమర్:* ' + (currentUser.name || 'User') + ' (' + currentUser.phone + ')\n📅 *నెల:* ' + TELUGU_MONTHS[month] + ' ' + year + '\n' + details + '\n-------------------------------------\n_MilkCount యాప్ ద్వారా_');
+      const notes = Object.assign({}, getMonthQualityNotes(year, month));
+      Object.keys(monthRecords).forEach(day => {
+        if (monthRecords[day].quality_note) notes[day] = monthRecords[day].quality_note;
+      });
+      const noteDays = Object.keys(notes).filter(day => notes[day]).sort((a, b) => Number(a) - Number(b));
+      const skippedLine = '\n❌ *స్కిప్ రోజులు:* ' + sD + (sD ? ' (' + skippedDates.join(', ') + ')' : '');
+      const extraLines = extraDays.length
+        ? '\n➕ *ఎక్స్‌ట్రా పాలు:* ' + extraDays.length + ' రోజులు\n' + extraDays.map(item => '• ' + item.day + 'న: ' + Number(item.qty.toFixed(2)) + 'L (+' + Number(item.extra.toFixed(2)) + 'L)').join('\n')
+        : '\n➕ *ఎక్స్‌ట్రా పాలు:* 0 రోజులు';
+      const qualityLines = noteDays.length
+        ? '\n⚠️ *నాణ్యత / సమస్యల నోట్స్:*\n' + noteDays.map(day => '• ' + day + 'న: ' + notes[day]).join('\n')
+        : '\n⚠️ *నాణ్యత నోట్స్:* లేవు';
+      const msg = encodeURIComponent(title + '\n-------------------------------------\n👤 *కస్టమర్:* ' + (currentUser.name || 'User') + ' (' + currentUser.phone + ')\n📅 *నెల:* ' + TELUGU_MONTHS[month] + ' ' + year + '\n' + details + skippedLine + extraLines + qualityLines + '\n-------------------------------------\n_MilkCount యాప్ ద్వారా_');
       window.location.href = (target.phone && target.phone.length === 10) ? ('whatsapp://send?phone=91' + target.phone + '&text=' + msg) : ('whatsapp://send?text=' + msg);
     };
   </script>
@@ -4457,4 +4519,3 @@ renderCustNotificationBadge();
 
 </body>
 </html>
-

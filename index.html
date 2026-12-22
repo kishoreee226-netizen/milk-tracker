@@ -443,9 +443,18 @@
           </div>
 
           <button onclick="openMilkmanModal()" class="bg-white border border-sky-200 hover:bg-sky-50/70 active:scale-95 transition-all rounded-xl p-2.5 shadow-xs text-left flex flex-col justify-between">
-            <div class="flex items-center justify-between w-full">
+            <div class="flex items-center justify-between w-full gap-1">
               <span class="text-[10px] font-bold text-sky-700">పాలబ్బాయి</span>
-              <div class="w-5 h-5 rounded-md bg-sky-100 text-sky-700 flex items-center justify-center"><i class="ph-fill ph-user-circle text-xs"></i></div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="w-6 h-6 rounded-full overflow-hidden bg-sky-100 text-sky-700 border border-sky-200 flex items-center justify-center">
+                  <img id="milkmanCardAvatarImg" src="" alt="Morning Milkman" class="hidden-force w-full h-full object-cover">
+                  <i id="milkmanCardAvatarIcon" class="ph-fill ph-user-circle text-xs"></i>
+                </span>
+                <span id="milkmanCardEvAvatarWrap" class="hidden-force w-6 h-6 rounded-full overflow-hidden bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center justify-center">
+                  <img id="milkmanCardEvAvatarImg" src="" alt="Evening Milkman" class="hidden-force w-full h-full object-cover">
+                  <i id="milkmanCardEvAvatarIcon" class="ph-fill ph-user-circle text-xs"></i>
+                </span>
+              </div>
             </div>
             <div class="mt-1 w-full truncate"><span id="milkmanCardName" class="text-xs font-extrabold text-slate-800 block truncate">నంబర్ సేవ్</span></div>
             <span id="milkmanCardSub" class="text-[9px] text-sky-600 font-medium block truncate">Milkman Info</span>
@@ -857,7 +866,13 @@
         </div>
 
         <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-2.5 space-y-2">
-          <span id="primaryMilkmanBoxTitle" class="text-[11px] font-extrabold text-amber-900 block">🌅 ఉదయం పాలబ్బాయి</span>
+          <div class="flex items-center justify-between gap-2">
+            <span id="primaryMilkmanBoxTitle" class="text-[11px] font-extrabold text-amber-900">🌅 ఉదయం పాలబ్బాయి</span>
+            <span class="w-7 h-7 rounded-full overflow-hidden bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center shrink-0">
+              <img id="modalMorningPhotoImg" src="" alt="Morning Milkman" class="hidden-force w-full h-full object-cover">
+              <i id="modalMorningPhotoIcon" class="ph-fill ph-user-circle text-base"></i>
+            </span>
+          </div>
           <input type="tel" id="milkmanPhoneInput" maxlength="10" oninput="lookupVendorByPhone(this.value, 'morning')" placeholder="ఫోన్ నంబర్ (10 అంకెలు)" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold">
           <p id="vendorLookupHint" class="hidden-force text-[10px] text-emerald-700 font-bold"></p>
           <div class="grid grid-cols-2 gap-1.5">
@@ -871,7 +886,13 @@
         </div>
 
         <div id="eveningMilkmanBox" class="hidden-force bg-sky-50/70 border border-sky-200 rounded-xl p-2.5 space-y-2">
-          <span class="text-[11px] font-extrabold text-sky-900 block">🌇 సాయంత్రం పాలబ్బాయి</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold text-sky-900">🌇 సాయంత్రం పాలబ్బాయి</span>
+            <span class="w-7 h-7 rounded-full overflow-hidden bg-sky-100 text-sky-800 border border-sky-300 flex items-center justify-center shrink-0">
+              <img id="modalEveningPhotoImg" src="" alt="Evening Milkman" class="hidden-force w-full h-full object-cover">
+              <i id="modalEveningPhotoIcon" class="ph-fill ph-user-circle text-base"></i>
+            </span>
+          </div>
           <input type="tel" id="eveningMilkmanPhoneInput" maxlength="10" oninput="lookupVendorByPhone(this.value, 'evening')" placeholder="సాయంత్రం పాలబ్బాయి నంబర్" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold">
           <p id="eveningVendorLookupHint" class="hidden-force text-[10px] text-emerald-700 font-bold"></p>
           <div class="grid grid-cols-2 gap-1.5">
@@ -922,150 +943,150 @@
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- MODAL 7: FAMILY -->
-  <div id="familyModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden-force p-4">
-    <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl space-y-3.5">
-      <div class="flex justify-between items-center pb-1.5 border-b border-slate-100">
-        <div>
-          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><i class="ph-fill ph-users-three text-indigo-600 text-base"></i> ఫ్యామిలీ సింక్ (Family Link)</h4>
-          <p class="text-[10px] text-slate-500">కుటుంబ సభ్యుల నంబర్‌ను లింక్ చేస్తే ఇద్దరి ఫోన్లలో ఒకే లెక్క కనిపిస్తుంది</p>
-        </div>
-        <button onclick="closeFamilyModal()" class="text-slate-400 hover:text-slate-600"><i class="ph-bold ph-x text-sm"></i></button>
-      </div>
-      <div id="familyLinkedStatusBox" class="hidden-force bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 text-[11px] text-indigo-900 space-y-1">
-        <p class="font-bold" id="familyLinkedStatusText">ఫ్యామిలీ అకౌంట్ లింక్ అయింది!</p>
-        <button onclick="unlinkFamilyAccount()" class="text-[10px] text-rose-600 font-bold underline">లింక్ తొలగించు (Unlink)</button>
-      </div>
-      <div>
-        <label class="text-[11px] font-bold text-slate-600 mb-1 block">కుటుంబ సభ్యుడి మొబైల్ నంబర్ (10 అంకెలు):</label>
-        <input type="tel" id="familyMemberPhoneInput" maxlength="10" placeholder="ఉదా: 9876543210" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold focus:outline-none focus:border-indigo-600">
-        <p class="text-[10px] text-slate-400 mt-1">గమనిక: ఆ కుటుంబ సభ్యుడు ముందుగా యాప్‌లో Sign Up అయి ఉండాలి.</p>
-      </div>
-      <div class="flex gap-2 pt-1">
-        <button onclick="closeFamilyModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold">రద్దు</button>
-        <button id="linkFamilyBtn" onclick="linkFamilyMemberByPhone()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">లింక్ చేయండి</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 8: SUPPORT -->
-  <div id="supportModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden-force p-4">
-    <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center pb-1.5 border-b border-slate-100">
-        <div>
-          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><i class="ph-fill ph-ticket text-amber-600 text-base"></i> యాప్ సపోర్ట్ (Raise a Ticket)</h4>
-          <p class="text-[10px] text-slate-500">యాప్ టెక్నికల్ సమస్యలు & ఫీడ్‌బ్యాక్ (Admin Support)</p>
-        </div>
-        <button onclick="closeSupportModal()" class="text-slate-400 hover:text-slate-600"><i class="ph-bold ph-x text-sm"></i></button>
-      </div>
-      <div class="bg-sky-50 border border-sky-200/80 rounded-xl p-2.5 text-[10px] text-sky-900 leading-relaxed">
-        💡 <strong>గమనిక:</strong> పాలు రాలేదు, పాల నాణ్యత, లేదా సెలవుల కోసం <strong>పాలబ్బాయి (Vendor)</strong> కి తెలపండి. యాప్ పనితీరు, సింక్, లేదా ఫీడ్‌బ్యాక్ కోసం కింద టికెట్ రైజ్ చేయండి.
-      </div>
-      <div class="space-y-2.5">
-        <div>
-          <label class="text-[11px] font-bold text-slate-600 mb-1 block">సమస్య రకం (Category):</label>
-          <select id="ticketCategorySelect" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold focus:outline-none focus:border-sky-500">
-            <option value="Sync / App Issue">🔄 డేటా సింక్ / యాప్ సమస్య</option>
-            <option value="PIN / Account Issue">🔐 PIN / అకౌంట్ లాగిన్ సమస్య</option>
-            <option value="Billing Bug">🧾 బిల్లు లెక్క టెక్నికల్ తేడా</option>
-            <option value="Feedback / Feature">💡 కొత్త ఫీచర్ సలహా / ఫీడ్‌బ్యాక్</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-[11px] font-bold text-slate-600 mb-1 block">వివరాలు రాయండి (Description):</label>
-          <textarea id="ticketDescInput" rows="2" placeholder="మీ సమస్య లేదా సలహాను ఇక్కడ క్లుప్తంగా రాయండి..." class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:border-sky-500"></textarea>
-        </div>
-        <button id="submitTicketBtn" onclick="submitSupportTicket()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-bold shadow-xs transition-all">టికెట్ పంపండి (Submit Ticket)</button>
-      </div>
-      <div class="pt-2.5 border-t border-slate-100 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-slate-700">నా టికెట్లు (My Tickets)</span>
-          <button onclick="loadMySupportTickets()" class="text-[10px] text-sky-600 font-bold hover:underline">రిఫ్రెష్ ↻</button>
-        </div>
-        <div id="myTicketsListContainer" class="space-y-2 max-h-44 overflow-y-auto"><p class="text-[11px] text-slate-400 text-center py-2">ఇంకా టికెట్లు ఏవీ లేవు.</p></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 9: INFO -->
-  <div id="custInfoModal" class="hidden-force fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
-      <div class="bg-gradient-to-r from-sky-600 to-blue-700 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2"><i id="custInfoModalIcon" class="ph-bold ph-info text-xl text-amber-200"></i><h3 id="custInfoModalTitle" class="text-sm font-extrabold tracking-wide">సమాచారం</h3></div>
-        <button onclick="closeCustInfoModal()" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition"><i class="ph-bold ph-x text-sm"></i></button>
-      </div>
-      <div id="custInfoModalBody" class="p-4 overflow-y-auto overscroll-contain text-xs text-slate-700 space-y-3 leading-relaxed"></div>
-      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
-        <button onclick="closeCustInfoModal()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">మూసివేయి (Close)</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 10: CUSTOM ALERT -->
-  <div id="customAppAlertModal" class="hidden-force fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-5">
-    <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
-      <div class="bg-gradient-to-r from-sky-600 to-blue-700 text-white px-4 py-3 flex items-center gap-2">
-        <div class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center"><i class="ph-bold ph-drop text-sm text-amber-200"></i></div>
-        <span class="text-sm font-extrabold tracking-wide">MilkCount</span>
-      </div>
-      <div class="p-4"><p id="customAppAlertText" class="text-xs font-bold text-slate-700 leading-relaxed"></p></div>
-      <div class="px-4 pb-3.5 flex justify-end">
-        <button onclick="document.getElementById('customAppAlertModal').classList.add('hidden-force')" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-extrabold shadow-xs transition">OK</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 11: FEEDBACK -->
-  <div id="customerFeedbackModal" class="hidden-force fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-xs rounded-3xl shadow-2xl overflow-hidden">
-      <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2"><i class="ph-fill ph-star text-xl"></i><h3 class="font-extrabold text-sm">యాప్ ఫీడ్‌బ్యాక్ (Feedback)</h3></div>
-        <button onclick="document.getElementById('customerFeedbackModal').classList.add('hidden-force')" class="p-1 rounded-lg bg-white/20 hover:bg-white/30"><i class="ph-bold ph-x text-sm"></i></button>
-      </div>
-      <div class="p-4 space-y-3.5">
-        <div class="text-center">
-          <p class="text-xs font-bold text-slate-600 mb-2">MilkCount యాప్ మీకు ఎలా ఉపయోగపడుతోంది?</p>
-          <div class="flex items-center justify-center gap-2">
-            <button type="button" onclick="setCustFeedbackRating(1)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
-            <button type="button" onclick="setCustFeedbackRating(2)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
-            <button type="button" onclick="setCustFeedbackRating(3)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
-            <button type="button" onclick="setCustFeedbackRating(4)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
-            <button type="button" onclick="setCustFeedbackRating(5)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
+    <!-- MODAL 7: FAMILY -->
+    <div id="familyModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden-force p-4">
+      <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl space-y-3.5">
+        <div class="flex justify-between items-center pb-1.5 border-b border-slate-100">
+          <div>
+            <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><i class="ph-fill ph-users-three text-indigo-600 text-base"></i> ఫ్యామిలీ సింక్ (Family Link)</h4>
+            <p class="text-[10px] text-slate-500">కుటుంబ సభ్యుల నంబర్‌ను లింక్ చేస్తే ఇద్దరి ఫోన్లలో ఒకే లెక్క కనిపిస్తుంది</p>
           </div>
-          <span id="cfbRatingLabel" class="text-[11px] font-extrabold text-amber-700 mt-1 block">5 / 5 - చాలా బాగుంది!</span>
+          <button onclick="closeFamilyModal()" class="text-slate-400 hover:text-slate-600"><i class="ph-bold ph-x text-sm"></i></button>
+        </div>
+        <div id="familyLinkedStatusBox" class="hidden-force bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 text-[11px] text-indigo-900 space-y-1">
+          <p class="font-bold" id="familyLinkedStatusText">ఫ్యామిలీ అకౌంట్ లింక్ అయింది!</p>
+          <button onclick="unlinkFamilyAccount()" class="text-[10px] text-rose-600 font-bold underline">లింక్ తొలగించు (Unlink)</button>
         </div>
         <div>
-          <label class="text-xs font-bold text-slate-600 mb-1 block">మీ అభిప్రాయం లేదా సలహా రాయండి:</label>
-          <textarea id="cfbMessageInput" rows="3" placeholder="ఉదా: పాల లెక్కలు చూడటం చాలా సులభంగా ఉంది..." class="w-full p-2.5 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:border-amber-500"></textarea>
+          <label class="text-[11px] font-bold text-slate-600 mb-1 block">కుటుంబ సభ్యుడి మొబైల్ నంబర్ (10 అంకెలు):</label>
+          <input type="tel" id="familyMemberPhoneInput" maxlength="10" placeholder="ఉదా: 9876543210" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold focus:outline-none focus:border-indigo-600">
+          <p class="text-[10px] text-slate-400 mt-1">గమనిక: ఆ కుటుంబ సభ్యుడు ముందుగా యాప్‌లో Sign Up అయి ఉండాలి.</p>
         </div>
-        <button id="submitCfbBtn" onclick="submitCustomerFeedback()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
-          <i class="ph-bold ph-paper-plane-tilt text-sm"></i> ఫీడ్‌బ్యాక్ పంపండి
-        </button>
+        <div class="flex gap-2 pt-1">
+          <button onclick="closeFamilyModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold">రద్దు</button>
+          <button id="linkFamilyBtn" onclick="linkFamilyMemberByPhone()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">లింక్ చేయండి</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 8: SUPPORT -->
+    <div id="supportModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center hidden-force p-4">
+      <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center pb-1.5 border-b border-slate-100">
+          <div>
+            <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5"><i class="ph-fill ph-ticket text-amber-600 text-base"></i> యాప్ సపోర్ట్ (Raise a Ticket)</h4>
+            <p class="text-[10px] text-slate-500">యాప్ టెక్నికల్ సమస్యలు & ఫీడ్‌బ్యాక్ (Admin Support)</p>
+          </div>
+          <button onclick="closeSupportModal()" class="text-slate-400 hover:text-slate-600"><i class="ph-bold ph-x text-sm"></i></button>
+        </div>
+        <div class="bg-sky-50 border border-sky-200/80 rounded-xl p-2.5 text-[10px] text-sky-900 leading-relaxed">
+          💡 <strong>గమనిక:</strong> పాలు రాలేదు, పాల నాణ్యత, లేదా సెలవుల కోసం <strong>పాలబ్బాయి (Vendor)</strong> కి తెలపండి. యాప్ పనితీరు, సింక్, లేదా ఫీడ్‌బ్యాక్ కోసం కింద టికెట్ రైజ్ చేయండి.
+        </div>
+        <div class="space-y-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 mb-1 block">సమస్య రకం (Category):</label>
+            <select id="ticketCategorySelect" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold focus:outline-none focus:border-sky-500">
+              <option value="Sync / App Issue">🔄 డేటా సింక్ / యాప్ సమస్య</option>
+              <option value="PIN / Account Issue">🔐 PIN / అకౌంట్ లాగిన్ సమస్య</option>
+              <option value="Billing Bug">🧾 బిల్లు లెక్క టెక్నికల్ తేడా</option>
+              <option value="Feedback / Feature">💡 కొత్త ఫీచర్ సలహా / ఫీడ్‌బ్యాక్</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 mb-1 block">వివరాలు రాయండి (Description):</label>
+            <textarea id="ticketDescInput" rows="2" placeholder="మీ సమస్య లేదా సలహాను ఇక్కడ క్లుప్తంగా రాయండి..." class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:border-sky-500"></textarea>
+          </div>
+          <button id="submitTicketBtn" onclick="submitSupportTicket()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-bold shadow-xs transition-all">టికెట్ పంపండి (Submit Ticket)</button>
+        </div>
+        <div class="pt-2.5 border-t border-slate-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-700">నా టికెట్లు (My Tickets)</span>
+            <button onclick="loadMySupportTickets()" class="text-[10px] text-sky-600 font-bold hover:underline">రిఫ్రెష్ ↻</button>
+          </div>
+          <div id="myTicketsListContainer" class="space-y-2 max-h-44 overflow-y-auto"><p class="text-[11px] text-slate-400 text-center py-2">ఇంకా టికెట్లు ఏవీ లేవు.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 9: INFO -->
+    <div id="custInfoModal" class="hidden-force fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
+        <div class="bg-gradient-to-r from-sky-600 to-blue-700 text-white px-4 py-3.5 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2"><i id="custInfoModalIcon" class="ph-bold ph-info text-xl text-amber-200"></i><h3 id="custInfoModalTitle" class="text-sm font-extrabold tracking-wide">సమాచారం</h3></div>
+          <button onclick="closeCustInfoModal()" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition"><i class="ph-bold ph-x text-sm"></i></button>
+        </div>
+        <div id="custInfoModalBody" class="p-4 overflow-y-auto overscroll-contain text-xs text-slate-700 space-y-3 leading-relaxed"></div>
+        <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex justify-end shrink-0">
+          <button onclick="closeCustInfoModal()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-sm transition">మూసివేయి (Close)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 10: CUSTOM ALERT -->
+    <div id="customAppAlertModal" class="hidden-force fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="bg-white w-full max-w-xs rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+        <div class="bg-gradient-to-r from-sky-600 to-blue-700 text-white px-4 py-3 flex items-center gap-2">
+          <div class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center"><i class="ph-bold ph-drop text-sm text-amber-200"></i></div>
+          <span class="text-sm font-extrabold tracking-wide">MilkCount</span>
+        </div>
+        <div class="p-4"><p id="customAppAlertText" class="text-xs font-bold text-slate-700 leading-relaxed"></p></div>
+        <div class="px-4 pb-3.5 flex justify-end">
+          <button onclick="document.getElementById('customAppAlertModal').classList.add('hidden-force')" class="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white text-xs font-extrabold shadow-xs transition">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 11: FEEDBACK -->
+    <div id="customerFeedbackModal" class="hidden-force fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-xs rounded-3xl shadow-2xl overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2"><i class="ph-fill ph-star text-xl"></i><h3 class="font-extrabold text-sm">యాప్ ఫీడ్‌బ్యాక్ (Feedback)</h3></div>
+          <button onclick="document.getElementById('customerFeedbackModal').classList.add('hidden-force')" class="p-1 rounded-lg bg-white/20 hover:bg-white/30"><i class="ph-bold ph-x text-sm"></i></button>
+        </div>
+        <div class="p-4 space-y-3.5">
+          <div class="text-center">
+            <p class="text-xs font-bold text-slate-600 mb-2">MilkCount యాప్ మీకు ఎలా ఉపయోగపడుతోంది?</p>
+            <div class="flex items-center justify-center gap-2">
+              <button type="button" onclick="setCustFeedbackRating(1)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
+              <button type="button" onclick="setCustFeedbackRating(2)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
+              <button type="button" onclick="setCustFeedbackRating(3)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
+              <button type="button" onclick="setCustFeedbackRating(4)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
+              <button type="button" onclick="setCustFeedbackRating(5)" class="cfb-star text-2xl text-amber-400 active:scale-90">★</button>
+            </div>
+            <span id="cfbRatingLabel" class="text-[11px] font-extrabold text-amber-700 mt-1 block">5 / 5 - చాలా బాగుంది!</span>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600 mb-1 block">మీ అభిప్రాయం లేదా సలహా రాయండి:</label>
+            <textarea id="cfbMessageInput" rows="3" placeholder="ఉదా: పాల లెక్కలు చూడటం చాలా సులభంగా ఉంది..." class="w-full p-2.5 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:border-amber-500"></textarea>
+          </div>
+          <button id="submitCfbBtn" onclick="submitCustomerFeedback()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-paper-plane-tilt text-sm"></i> ఫీడ్‌బ్యాక్ పంపండి
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 12: NOTIFICATIONS -->
+    <div id="custNotificationsModal" class="hidden-force fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeCustNotificationsModal()">
+      <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
+        <div class="bg-gradient-to-r from-sky-600 to-blue-700 text-white px-4 py-3 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-1.5"><i class="ph-fill ph-bell text-lg text-amber-200"></i><h3 class="text-xs font-extrabold">నోటిఫికేషన్లు</h3></div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="enableCustSystemNotifications()" class="text-[10px] bg-amber-400/25 hover:bg-amber-400/35 border border-amber-200/40 px-2 py-1 rounded-lg font-bold">🔔 Alert</button>
+            <button onclick="markAllCustNotificationsRead()" class="text-[10px] bg-white/20 hover:bg-white/30 px-2 py-1 rounded-lg font-bold">అన్నీ ✓</button>
+            <button onclick="clearCustNotifications()" class="text-[10px] bg-rose-500/30 hover:bg-rose-500/45 px-2 py-1 rounded-lg font-bold">క్లియర్</button>
+            <button onclick="closeCustNotificationsModal()" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="ph-bold ph-x text-xs"></i></button>
+          </div>
+        </div>
+        <div id="custNotificationsList" class="p-3.5 overflow-y-auto overscroll-contain space-y-2 text-xs">
+          <p class="text-center text-slate-400 py-6">కొత్త నోటిఫికేషన్లు ఏవీ లేవు.</p>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 12: NOTIFICATIONS -->
-  <div id="custNotificationsModal" class="hidden-force fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeCustNotificationsModal()">
-    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]">
-      <div class="bg-gradient-to-r from-sky-600 to-blue-700 text-white px-4 py-3 flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-1.5"><i class="ph-fill ph-bell text-lg text-amber-200"></i><h3 class="text-xs font-extrabold">నోటిఫికేషన్లు</h3></div>
-        <div class="flex items-center gap-1.5">
-          <button onclick="enableCustSystemNotifications()" class="text-[10px] bg-amber-400/25 hover:bg-amber-400/35 border border-amber-200/40 px-2 py-1 rounded-lg font-bold">🔔 Alert</button>
-          <button onclick="markAllCustNotificationsRead()" class="text-[10px] bg-white/20 hover:bg-white/30 px-2 py-1 rounded-lg font-bold">అన్నీ ✓</button>
-          <button onclick="clearCustNotifications()" class="text-[10px] bg-rose-500/30 hover:bg-rose-500/45 px-2 py-1 rounded-lg font-bold">క్లియర్</button>
-          <button onclick="closeCustNotificationsModal()" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center"><i class="ph-bold ph-x text-xs"></i></button>
-        </div>
-      </div>
-      <div id="custNotificationsList" class="p-3.5 overflow-y-auto overscroll-contain space-y-2 text-xs">
-        <p class="text-center text-slate-400 py-6">కొత్త నోటిఫికేషన్లు ఏవీ లేవు.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- JAVASCRIPT LOGIC (DEDUPLICATED + SMART FETCH) -->
+  <!-- JAVASCRIPT LOGIC (DEDUPLICATED + SMART FETCH + MILKMAN PHOTO SYNC) -->
   <script>
     const SUPABASE_URL = 'https://cbemchufrgcvzkbyvfrx.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNiZW1jaHVmcmdjdnprYnl2ZnJ4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzMDQzMTEsImV4cCI6MjEwOTg4MDMxMX0.UZOiRzdcIbjS0lWHosZNb9YkKVJ9FNDehNL1Q-JTEqI';
@@ -2220,19 +2241,86 @@
       return { name: base.name, phone: base.phone, upi: base.upi, mode: base.mode, full: base };
     }
 
-    function updateMilkmanCardUI() {
-      const m = getMilkmanProfile('morning').full;
-      const nameEl = document.getElementById('milkmanCardName'), subEl = document.getElementById('milkmanCardSub');
-      if (!nameEl || !subEl) return;
-      if (m.mode === 'dual' && (m.evName || m.evPhone)) {
-        nameEl.innerText = `${m.name || 'ఉదయం'} / ${m.evName || 'సాయంత్రం'}`;
-        subEl.innerText = `🌅${m.phone ? m.phone.slice(-4) : '--'} • 🌇${m.evPhone ? m.evPhone.slice(-4) : '--'}`;
-      } else if (m.name || m.phone) {
-        nameEl.innerText = m.name || m.phone;
-        subEl.innerText = m.phone ? `📞 ${m.phone}` : 'UPI Saved';
+    function setMilkmanAvatar(imgId, iconId, url) {
+      const img = document.getElementById(imgId);
+      const ico = document.getElementById(iconId);
+      if (!img || !ico) return;
+      if (url) {
+        img.src = url;
+        img.classList.remove('hidden-force');
+        ico.classList.add('hidden-force');
       } else {
-        nameEl.innerText = 'నంబర్ సేవ్'; subEl.innerText = 'Add Milkman';
+        img.src = '';
+        img.classList.add('hidden-force');
+        ico.classList.remove('hidden-force');
       }
+    }
+
+    async function fetchVendorPhoto(phone) {
+      const clean = String(phone || '').replace(/\D/g, '').slice(0, 10);
+      if (clean.length !== 10) return '';
+      const key = 'mc_vendor_photo_' + clean;
+      let url = localStorage.getItem(key) || '';
+      try {
+        const { data } = await db.from('vendors').select('profile_pic').eq('phone', clean).maybeSingle();
+        if (data && data.profile_pic) {
+          url = data.profile_pic;
+          localStorage.setItem(key, url);
+        } else {
+          url = '';
+          localStorage.removeItem(key);
+        }
+      } catch (e) {}
+      return url;
+    }
+
+    function updateMilkmanCardUI() {
+      const res = getMilkmanProfile('morning');
+      const m = res.full || res;
+      const isDual = m.mode === 'dual' || Boolean(m.evPhone || m.evName);
+      const mPhone = String(m.phone || '').replace(/\D/g, '').slice(0, 10);
+      const ePhone = String(m.evPhone || '').replace(/\D/g, '').slice(0, 10);
+
+      const nameEl = document.getElementById('milkmanCardName');
+      const subEl = document.getElementById('milkmanCardSub');
+      if (nameEl && subEl) {
+        if (isDual && (m.evName || ePhone)) {
+          nameEl.innerText = `${m.name || 'ఉదయం'} / ${m.evName || 'సాయంత్రం'}`;
+          subEl.innerText = `🌅${mPhone ? mPhone.slice(-4) : '--'} • 🌇${ePhone ? ePhone.slice(-4) : '--'}`;
+        } else if (m.name || mPhone) {
+          nameEl.innerText = m.name || mPhone;
+          subEl.innerText = mPhone ? `📞 ${mPhone}` : 'UPI Saved';
+        } else {
+          nameEl.innerText = 'నంబర్ సేవ్';
+          subEl.innerText = 'Add Milkman';
+        }
+      }
+
+      const cM = mPhone ? (localStorage.getItem('mc_vendor_photo_' + mPhone) || '') : '';
+      const cE = ePhone ? (localStorage.getItem('mc_vendor_photo_' + ePhone) || '') : '';
+      setMilkmanAvatar('milkmanCardAvatarImg', 'milkmanCardAvatarIcon', cM);
+      setMilkmanAvatar('modalMorningPhotoImg', 'modalMorningPhotoIcon', cM);
+
+      const cardEvWrap = document.getElementById('milkmanCardEvAvatarWrap');
+      if (isDual && (m.evName || ePhone)) {
+        cardEvWrap?.classList.remove('hidden-force');
+        setMilkmanAvatar('milkmanCardEvAvatarImg', 'milkmanCardEvAvatarIcon', cE);
+      } else {
+        cardEvWrap?.classList.add('hidden-force');
+      }
+      setMilkmanAvatar('modalEveningPhotoImg', 'modalEveningPhotoIcon', cE);
+
+      Promise.all([
+        mPhone ? fetchVendorPhoto(mPhone) : Promise.resolve(''),
+        ePhone ? fetchVendorPhoto(ePhone) : Promise.resolve('')
+      ]).then(([fM, fE]) => {
+        setMilkmanAvatar('milkmanCardAvatarImg', 'milkmanCardAvatarIcon', fM);
+        setMilkmanAvatar('modalMorningPhotoImg', 'modalMorningPhotoIcon', fM);
+        if (isDual && (m.evName || ePhone)) {
+          setMilkmanAvatar('milkmanCardEvAvatarImg', 'milkmanCardEvAvatarIcon', fE);
+        }
+        setMilkmanAvatar('modalEveningPhotoImg', 'modalEveningPhotoIcon', fE);
+      });
     }
 
     async function lookupVendorByPhone(phoneVal, which = 'morning') {
@@ -2240,12 +2328,17 @@
       const nameInput = document.getElementById(which === 'evening' ? 'eveningMilkmanNameInput' : 'milkmanNameInput');
       const clean = (phoneVal || '').trim();
       if (clean.length !== 10 || isNaN(clean)) { if (hintEl) hintEl.classList.add('hidden-force'); return; }
-      const { data: vData } = await db.from('vendors').select('name').eq('phone', clean).maybeSingle();
+      const { data: vData } = await db.from('vendors').select('name, profile_pic').eq('phone', clean).maybeSingle();
       if (vData?.name && hintEl) {
         hintEl.innerText = `✓ MilkCount వెండర్: ${vData.name}`;
         hintEl.classList.remove('hidden-force');
         if (nameInput && !nameInput.value.trim()) nameInput.value = vData.name;
       } else if (hintEl) hintEl.classList.add('hidden-force');
+      if (vData?.profile_pic) {
+        localStorage.setItem('mc_vendor_photo_' + clean, vData.profile_pic);
+        if (which === 'evening') setMilkmanAvatar('modalEveningPhotoImg', 'modalEveningPhotoIcon', vData.profile_pic);
+        else setMilkmanAvatar('modalMorningPhotoImg', 'modalMorningPhotoIcon', vData.profile_pic);
+      }
     }
 
     function openMilkmanModal() {
@@ -2262,6 +2355,7 @@
       const act2 = document.getElementById('eveningMilkmanDirectActions');
       if (m.evPhone?.length === 10) { act2.classList.remove('hidden-force'); document.getElementById('callEveningMilkmanLink').href = 'tel:' + m.evPhone; } else act2.classList.add('hidden-force');
       document.getElementById('milkmanModal').classList.remove('hidden-force');
+      updateMilkmanCardUI();
     }
     function closeMilkmanModal() { document.getElementById('milkmanModal').classList.add('hidden-force'); }
 
@@ -2315,7 +2409,9 @@
 
     function getLedgerKey(year, month) { return `milk_ledger_${getHouseUserId()}_${year}_${String(month + 1).padStart(2, '0')}`; }
     function getEffectiveLedger(year, month) {
-      if (syncedVendorLedger) return { prevDue: parseFloat(syncedVendorLedger.prev_due) || 0, paid: parseFloat(syncedVendorLedger.paid_amount) || 0, paymentMode: syncedVendorLedger.payment_mode || 'Cash' };
+      if (syncedVendorLedger && syncedVendorLedger.month_key === `${year}-${String(month + 1).padStart(2, '0')}`) {
+        return { prevDue: parseFloat(syncedVendorLedger.prev_due) || 0, paid: parseFloat(syncedVendorLedger.paid_amount) || 0, paymentMode: syncedVendorLedger.payment_mode || 'Cash' };
+      }
       try { return JSON.parse(localStorage.getItem(getLedgerKey(year, month))) || { prevDue: 0, paid: 0, paymentMode: '' }; } catch (e) { return { prevDue: 0, paid: 0, paymentMode: '' }; }
     }
 
@@ -2411,31 +2507,22 @@
     function buildPrintStatementTable(year, month, daysInMonth, now, userRegDate) {
       const tbody = document.getElementById('printStatementBody');
       if (!tbody) return;
-      let rows = '';
+      let rowsHtml = '';
       for (let d = 1; d <= daysInMonth; d++) {
         const cDate = new Date(year, month, d), rec = monthRecords[d];
-        let mL = 0, eL = 0, st = '-';
+        let statusText = '-', litersVal = 0, dayAmt = 0;
         if (rec) {
-          if (rec.status === 'delivered' && cDate <= now && rec.liters > 0) {
-            st = 'డెలివరీ';
-            mL = rec.morning_qty !== undefined ? parseFloat(rec.morning_qty) : rec.liters;
-            eL = rec.evening_qty !== undefined ? parseFloat(rec.evening_qty) : 0;
-          } else if (rec.status === 'skipped') st = 'వద్దు';
+          if (rec.status === 'delivered') {
+            statusText = cDate <= now ? 'డెలివరీ (Delivered)' : 'షెడ్యూల్ (Scheduled)';
+            litersVal = cDate <= now ? rec.liters : 0;
+            if (cDate <= now && litersVal > 0) dayAmt = Math.round((rec.morning_qty || 0) * morningRate + (rec.evening_qty || 0) * eveningRate);
+          } else statusText = 'వద్దు (Skipped)';
         } else if (cDate <= now && cDate >= userRegDate && isAutoModeOnDate(cDate)) {
-          st = 'ఆటో'; mL = morningQuota; eL = eveningQuota;
+          statusText = 'ఆటో డెలివరీ'; litersVal = defaultDailyQuota; dayAmt = Math.round(morningQuota * morningRate + eveningQuota * eveningRate);
         }
-        if (activeBillFilter === 'morning') {
-          const a = Math.round(mL * morningRate);
-          rows += `<tr class="border-b border-slate-200"><td class="p-1">${d} ${TELUGU_MONTHS[month]}</td><td class="p-1">${mL > 0 ? '🌅 డెలివరీ' : st}</td><td class="p-1 text-right">${mL > 0 ? mL + ' L' : '-'}</td><td class="p-1 text-right">${a > 0 ? '₹' + a : '-'}</td></tr>`;
-        } else if (activeBillFilter === 'evening') {
-          const a = Math.round(eL * eveningRate);
-          rows += `<tr class="border-b border-slate-200"><td class="p-1">${d} ${TELUGU_MONTHS[month]}</td><td class="p-1">${eL > 0 ? '🌇 డెలివరీ' : st}</td><td class="p-1 text-right">${eL > 0 ? eL + ' L' : '-'}</td><td class="p-1 text-right">${a > 0 ? '₹' + a : '-'}</td></tr>`;
-        } else {
-          const a = Math.round(mL * morningRate) + Math.round(eL * eveningRate);
-          rows += `<tr class="border-b border-slate-200"><td class="p-1">${d} ${TELUGU_MONTHS[month]}</td><td class="p-1">${st}</td><td class="p-1 text-right">${(mL > 0 || eL > 0) ? `🌅${mL} + 🌇${eL}` : '-'}</td><td class="p-1 text-right">${a > 0 ? '₹' + a : '-'}</td></tr>`;
-        }
+        rowsHtml += `<tr class="border-b border-slate-200"><td class="p-1">${d} ${TELUGU_MONTHS[month]}</td><td class="p-1">${statusText}</td><td class="p-1 text-right">${litersVal > 0 ? litersVal + ' L' : '-'}</td><td class="p-1 text-right">${dayAmt > 0 ? '₹' + dayAmt : '-'}</td></tr>`;
       }
-      tbody.innerHTML = rows;
+      tbody.innerHTML = rowsHtml;
     }
 
     function printBillReceipt() { window.print(); }
@@ -2805,7 +2892,6 @@
       });
     }
 
-    // NOTIFICATIONS
     function getCustNotifStorageKey() {
       const uid = getHouseUserId() || currentUser?.id || 'guest';
       return 'mc_cust_notifications_' + uid;

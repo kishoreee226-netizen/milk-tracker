@@ -442,23 +442,38 @@
             <span class="text-[9px] text-rose-600 font-medium block">Skipped</span>
           </div>
 
-          <button onclick="openMilkmanModal()" class="bg-white border border-sky-200 hover:bg-sky-50/70 active:scale-95 transition-all rounded-xl p-2.5 shadow-xs text-left flex flex-col justify-between">
-            <div class="flex items-center justify-between w-full gap-1">
-              <span class="text-[10px] font-bold text-sky-700">పాలబ్బాయి</span>
-              <div class="flex items-center gap-1 shrink-0">
-                <span class="w-6 h-6 rounded-full overflow-hidden bg-sky-100 text-sky-700 border border-sky-200 flex items-center justify-center">
-                  <img id="milkmanCardAvatarImg" src="" alt="Morning Milkman" class="hidden-force w-full h-full object-cover">
-                  <i id="milkmanCardAvatarIcon" class="ph-fill ph-user-circle text-xs"></i>
-                </span>
-                <span id="milkmanCardEvAvatarWrap" class="hidden-force w-6 h-6 rounded-full overflow-hidden bg-indigo-100 text-indigo-700 border border-indigo-200 flex items-center justify-center">
-                  <img id="milkmanCardEvAvatarImg" src="" alt="Evening Milkman" class="hidden-force w-full h-full object-cover">
-                  <i id="milkmanCardEvAvatarIcon" class="ph-fill ph-user-circle text-xs"></i>
-                </span>
-              </div>
-            </div>
-            <div class="mt-1 w-full truncate"><span id="milkmanCardName" class="text-xs font-extrabold text-slate-800 block truncate">నంబర్ సేవ్</span></div>
-            <span id="milkmanCardSub" class="text-[9px] text-sky-600 font-medium block truncate">Milkman Info</span>
-          </button>
+         <button type="button" onclick="openMilkmanModal()" class="w-[126px] shrink-0 bg-white border border-sky-200 hover:bg-sky-50/70 active:scale-95 transition-all rounded-xl p-2 shadow-xs text-left flex flex-col justify-between">
+  <!-- Top: పాలబ్బాయి + Avatars -->
+  <div class="flex items-center justify-between w-full gap-1 pb-1 border-b border-slate-100">
+    <span class="text-[10px] font-extrabold text-sky-700 shrink-0">పాలబ్బాయి</span>
+    <div class="flex items-center gap-1 shrink-0">
+      <span class="w-5 h-5 rounded-full overflow-hidden bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center">
+        <img id="milkmanCardAvatarImg" src="" alt="Morning Milkman" class="hidden-force w-full h-full object-cover">
+        <i id="milkmanCardAvatarIcon" class="ph-fill ph-user-circle text-xs"></i>
+      </span>
+      <span id="milkmanCardEvAvatarWrap" class="hidden-force w-5 h-5 rounded-full overflow-hidden bg-indigo-100 text-indigo-800 border border-indigo-200 flex items-center justify-center">
+        <img id="milkmanCardEvAvatarImg" src="" alt="Evening Milkman" class="hidden-force w-full h-full object-cover">
+        <i id="milkmanCardEvAvatarIcon" class="ph-fill ph-user-circle text-xs"></i>
+      </span>
+    </div>
+  </div>
+
+  <!-- Body: Stacked Morning & Evening -->
+  <div class="mt-1 w-full min-w-0 space-y-1">
+    <!-- Morning -->
+    <div class="min-w-0 leading-tight">
+      <div id="milkmanCardMorningName" class="text-[9.5px] font-extrabold text-slate-800 truncate">నంబర్ సేవ్</div>
+      <div id="milkmanCardMorningPhone" class="text-[8.5px] font-semibold text-sky-700 truncate">Add Milkman</div>
+    </div>
+
+    <!-- Evening (only when dual) -->
+    <div id="milkmanCardEveningBlock" class="hidden-force min-w-0 leading-tight pt-1 border-t border-dashed border-slate-200">
+      <div id="milkmanCardEveningName" class="text-[9.5px] font-extrabold text-slate-800 truncate">🌇 --</div>
+      <div id="milkmanCardEveningPhone" class="text-[8.5px] font-semibold text-indigo-700 truncate">--</div>
+    </div>
+  </div>
+</button>
+
         </section>
 
         <section class="bg-white border border-slate-200 rounded-2xl p-3 shadow-2xs space-y-2">
@@ -2275,53 +2290,71 @@
     }
 
     function updateMilkmanCardUI() {
-      const res = getMilkmanProfile('morning');
-      const m = res.full || res;
-      const isDual = m.mode === 'dual' || Boolean(m.evPhone || m.evName);
-      const mPhone = String(m.phone || '').replace(/\D/g, '').slice(0, 10);
-      const ePhone = String(m.evPhone || '').replace(/\D/g, '').slice(0, 10);
+  const res = typeof getMilkmanProfile === 'function' ? getMilkmanProfile('morning') : {};
+  const m = (res && res.full) ? res.full : (res || {});
+  const isDual = m.mode === 'dual' || Boolean(m.evPhone || m.evName);
+  const mPhone = String(m.phone || '').replace(/\D/g, '').slice(0, 10);
+  const ePhone = String(m.evPhone || '').replace(/\D/g, '').slice(0, 10);
 
-      const nameEl = document.getElementById('milkmanCardName');
-      const subEl = document.getElementById('milkmanCardSub');
-      if (nameEl && subEl) {
-        if (isDual && (m.evName || ePhone)) {
-          nameEl.innerText = `${m.name || 'ఉదయం'} / ${m.evName || 'సాయంత్రం'}`;
-          subEl.innerText = `🌅${mPhone ? mPhone.slice(-4) : '--'} • 🌇${ePhone ? ePhone.slice(-4) : '--'}`;
-        } else if (m.name || mPhone) {
-          nameEl.innerText = m.name || mPhone;
-          subEl.innerText = mPhone ? `📞 ${mPhone}` : 'UPI Saved';
-        } else {
-          nameEl.innerText = 'నంబర్ సేవ్';
-          subEl.innerText = 'Add Milkman';
-        }
-      }
+  const mNameEl = document.getElementById('milkmanCardMorningName');
+  const mPhoneEl = document.getElementById('milkmanCardMorningPhone');
+  const eBlock = document.getElementById('milkmanCardEveningBlock');
+  const eNameEl = document.getElementById('milkmanCardEveningName');
+  const ePhoneEl = document.getElementById('milkmanCardEveningPhone');
 
-      const cM = mPhone ? (localStorage.getItem('mc_vendor_photo_' + mPhone) || '') : '';
-      const cE = ePhone ? (localStorage.getItem('mc_vendor_photo_' + ePhone) || '') : '';
-      setMilkmanAvatar('milkmanCardAvatarImg', 'milkmanCardAvatarIcon', cM);
-      setMilkmanAvatar('modalMorningPhotoImg', 'modalMorningPhotoIcon', cM);
+  // Fallback for old single-line IDs (if present)
+  const legacyNameEl = document.getElementById('milkmanCardName');
+  const legacySubEl = document.getElementById('milkmanCardSub');
 
-      const cardEvWrap = document.getElementById('milkmanCardEvAvatarWrap');
-      if (isDual && (m.evName || ePhone)) {
-        cardEvWrap?.classList.remove('hidden-force');
-        setMilkmanAvatar('milkmanCardEvAvatarImg', 'milkmanCardEvAvatarIcon', cE);
-      } else {
-        cardEvWrap?.classList.add('hidden-force');
-      }
-      setMilkmanAvatar('modalEveningPhotoImg', 'modalEveningPhotoIcon', cE);
-
-      Promise.all([
-        mPhone ? fetchVendorPhoto(mPhone) : Promise.resolve(''),
-        ePhone ? fetchVendorPhoto(ePhone) : Promise.resolve('')
-      ]).then(([fM, fE]) => {
-        setMilkmanAvatar('milkmanCardAvatarImg', 'milkmanCardAvatarIcon', fM);
-        setMilkmanAvatar('modalMorningPhotoImg', 'modalMorningPhotoIcon', fM);
-        if (isDual && (m.evName || ePhone)) {
-          setMilkmanAvatar('milkmanCardEvAvatarImg', 'milkmanCardEvAvatarIcon', fE);
-        }
-        setMilkmanAvatar('modalEveningPhotoImg', 'modalEveningPhotoIcon', fE);
-      });
+  if (mNameEl && mPhoneEl) {
+    if (isDual && (m.name || mPhone || m.evName || ePhone)) {
+      mNameEl.innerText = `🌅 ${m.name || 'Morning'}`;
+      mPhoneEl.innerText = mPhone ? `📞 ${mPhone}` : '--';
+    } else if (m.name || mPhone) {
+      mNameEl.innerText = m.name ? `👤 ${m.name}` : `📞 ${mPhone}`;
+      mPhoneEl.innerText = (m.name && mPhone) ? `📞 ${mPhone}` : 'Vendor Linked';
+    } else {
+      mNameEl.innerText = 'నంబర్ సేవ్';
+      mPhoneEl.innerText = 'Add Milkman';
     }
+  } else if (legacyNameEl && legacySubEl) {
+    legacyNameEl.innerText = m.name || mPhone || 'నంబర్ సేవ్';
+    legacySubEl.innerText = mPhone ? `📞 ${mPhone}` : 'Add Milkman';
+  }
+
+  if (eBlock && eNameEl && ePhoneEl) {
+    if (isDual && (m.evName || ePhone)) {
+      eBlock.classList.remove('hidden-force');
+      eNameEl.innerText = `🌇 ${m.evName || 'Evening'}`;
+      ePhoneEl.innerText = ePhone ? `📞 ${ePhone}` : '--';
+    } else {
+      eBlock.classList.add('hidden-force');
+    }
+  }
+
+  const showEveningAvatar = isDual && Boolean(m.evName || ePhone);
+  const cM = mPhone ? (localStorage.getItem('mc_vendor_photo_' + mPhone) || '') : '';
+  const cE = ePhone ? (localStorage.getItem('mc_vendor_photo_' + ePhone) || '') : '';
+
+  setMilkmanAvatar('milkmanCardAvatarImg', 'milkmanCardAvatarIcon', cM);
+  setMilkmanAvatar('modalMorningPhotoImg', 'modalMorningPhotoIcon', cM);
+
+  const cardEvWrap = document.getElementById('milkmanCardEvAvatarWrap');
+  cardEvWrap?.classList.toggle('hidden-force', !showEveningAvatar);
+  setMilkmanAvatar('milkmanCardEvAvatarImg', 'milkmanCardEvAvatarIcon', showEveningAvatar ? cE : '');
+  setMilkmanAvatar('modalEveningPhotoImg', 'modalEveningPhotoIcon', cE);
+
+  Promise.all([
+    mPhone ? fetchVendorPhoto(mPhone) : Promise.resolve(''),
+    ePhone ? fetchVendorPhoto(ePhone) : Promise.resolve('')
+  ]).then(([fM, fE]) => {
+    setMilkmanAvatar('milkmanCardAvatarImg', 'milkmanCardAvatarIcon', fM);
+    setMilkmanAvatar('modalMorningPhotoImg', 'modalMorningPhotoIcon', fM);
+    cardEvWrap?.classList.toggle('hidden-force', !showEveningAvatar);
+    setMilkmanAvatar('milkmanCardEvAvatarImg', 'milkmanCardEvAvatarIcon', showEveningAvatar ? fE : '');
+    setMilkmanAvatar('modalEveningPhotoImg', 'modalEveningPhotoIcon', fE);
+  });
+}
 
     async function lookupVendorByPhone(phoneVal, which = 'morning') {
       const hintEl = document.getElementById(which === 'evening' ? 'eveningVendorLookupHint' : 'vendorLookupHint');

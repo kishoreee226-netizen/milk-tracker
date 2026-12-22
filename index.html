@@ -393,88 +393,87 @@
           </div>
         </section>
 
-        <section id="metricsSection" class="grid grid-cols-3 gap-2">
-          <div class="col-span-3 bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-            <div>
-              <div class="flex items-center gap-2">
-                <p class="text-xs text-emerald-100 font-medium">ఈ నెల మొత్తం బిల్లు (Total Bill)</p>
-                <span id="billPaidStampTop" class="hidden-force text-[10px] bg-white text-emerald-800 font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-xs">PAID ✓</span>
-              </div>
-              <div class="text-2xl font-black tracking-tight mt-0.5 flex items-baseline gap-1">
-                <span>₹</span><span id="totalBillAmount">0</span>
-              </div>
-              <p class="text-[11px] text-emerald-200 mt-0.5 font-normal">
-                మొత్తం లీటర్లు: <strong id="totalLitersBadge" class="text-white">0</strong> L
-              </p>
-              <p id="monthlyComparisonBadge" class="text-[10px] text-emerald-100/90 mt-1 bg-black/15 inline-block px-2 py-0.5 rounded-md font-medium">
-                గత నెల పోలిక లెక్కిస్తోంది...
-              </p>
-            </div>
-            <div class="text-right flex flex-col items-end shrink-0">
-              <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md font-semibold text-emerald-100">Calculated</span>
-              <button onclick="scrollToBill()" class="mt-2 text-xs bg-white text-emerald-800 hover:bg-emerald-50 px-3 py-1.5 rounded-lg font-bold shadow-xs active:scale-95 transition-all flex items-center gap-1">
-                బిల్ వివరాలు <i class="ph-bold ph-arrow-down text-xs"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-semibold text-slate-500">డెలివరీ</span>
-              <div class="w-5 h-5 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="ph-fill ph-check-circle text-xs"></i></div>
-            </div>
-            <div class="mt-1 flex items-baseline gap-1">
-              <span id="deliveredDaysCount" class="text-lg font-bold text-slate-800">0</span>
-              <span class="text-[10px] text-slate-400 font-medium">రోజులు</span>
-            </div>
-            <span class="text-[9px] text-emerald-600 font-medium block">Delivered</span>
-          </div>
-
-          <div class="bg-white border border-slate-200 rounded-xl p-2.5 shadow-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-semibold text-slate-500">ఆపినవి</span>
-              <div class="w-5 h-5 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center"><i class="ph-fill ph-x-circle text-xs"></i></div>
-            </div>
-            <div class="mt-1 flex items-baseline gap-1">
-              <span id="skippedDaysCount" class="text-lg font-bold text-slate-800">0</span>
-              <span class="text-[10px] text-slate-400 font-medium">రోజులు</span>
-            </div>
-            <span class="text-[9px] text-rose-600 font-medium block">Skipped</span>
-          </div>
-
-         <button type="button" onclick="openMilkmanModal()" class="w-[126px] shrink-0 bg-white border border-sky-200 hover:bg-sky-50/70 active:scale-95 transition-all rounded-xl p-2 shadow-xs text-left flex flex-col justify-between">
-  <!-- Top: పాలబ్బాయి + Avatars -->
-  <div class="flex items-center justify-between w-full gap-1 pb-1 border-b border-slate-100">
-    <span class="text-[10px] font-extrabold text-sky-700 shrink-0">పాలబ్బాయి</span>
-    <div class="flex items-center gap-1 shrink-0">
-      <span class="w-5 h-5 rounded-full overflow-hidden bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center">
-        <img id="milkmanCardAvatarImg" src="" alt="Morning Milkman" class="hidden-force w-full h-full object-cover">
-        <i id="milkmanCardAvatarIcon" class="ph-fill ph-user-circle text-xs"></i>
-      </span>
-      <span id="milkmanCardEvAvatarWrap" class="hidden-force w-5 h-5 rounded-full overflow-hidden bg-indigo-100 text-indigo-800 border border-indigo-200 flex items-center justify-center">
-        <img id="milkmanCardEvAvatarImg" src="" alt="Evening Milkman" class="hidden-force w-full h-full object-cover">
-        <i id="milkmanCardEvAvatarIcon" class="ph-fill ph-user-circle text-xs"></i>
-      </span>
+      <section id="metricsSection" class="space-y-2">
+  <div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-2">
+        <p class="text-xs text-emerald-100 font-medium">ఈ నెల మొత్తం బిల్లు (Total Bill)</p>
+        <span id="billPaidStampTop" class="hidden-force text-[10px] bg-white text-emerald-800 font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-xs">PAID ✓</span>
+      </div>
+      <div class="text-2xl font-black tracking-tight mt-0.5 flex items-baseline gap-1">
+        <span>₹</span><span id="totalBillAmount">0</span>
+      </div>
+      <p class="text-[11px] text-emerald-200 mt-0.5 font-normal">
+        మొత్తం లీటర్లు: <strong id="totalLitersBadge" class="text-white">0</strong> L
+      </p>
+      <p id="monthlyComparisonBadge" class="text-[10px] text-emerald-100/90 mt-1 bg-black/15 inline-block px-2 py-0.5 rounded-md font-medium">
+        గత నెల పోలిక లెక్కిస్తోంది...
+      </p>
+    </div>
+    <div class="text-right flex flex-col items-end shrink-0">
+      <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md font-semibold text-emerald-100">Calculated</span>
+      <button type="button" onclick="scrollToBill()" class="mt-2 text-xs bg-white text-emerald-800 hover:bg-emerald-50 px-3 py-1.5 rounded-lg font-bold shadow-xs active:scale-95 transition-all flex items-center gap-1">
+        బిల్ వివరాలు <i class="ph-bold ph-arrow-down text-xs"></i>
+      </button>
     </div>
   </div>
 
-  <!-- Body: Stacked Morning & Evening -->
-  <div class="mt-1 w-full min-w-0 space-y-1">
-    <!-- Morning -->
-    <div class="min-w-0 leading-tight">
-      <div id="milkmanCardMorningName" class="text-[9.5px] font-extrabold text-slate-800 truncate">నంబర్ సేవ్</div>
-      <div id="milkmanCardMorningPhone" class="text-[8.5px] font-semibold text-sky-700 truncate">Add Milkman</div>
+  <div class="flex items-stretch gap-1 w-full">
+    <div class="flex-1 min-w-0 bg-white border border-emerald-200 rounded-xl p-1.5 shadow-xs flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-0.5">
+        <span class="text-[9px] font-semibold text-slate-500 truncate">డెలివరీ</span>
+        <i class="ph-fill ph-check-circle text-emerald-600 text-[10px] shrink-0"></i>
+      </div>
+      <div class="my-auto pt-1 flex items-baseline gap-0.5">
+        <span id="deliveredDaysCount" class="text-sm font-bold text-slate-800 leading-none">0</span>
+        <span class="text-[7.5px] text-slate-400">రోజులు</span>
+      </div>
+      <span class="mt-0.5 text-[7.5px] text-emerald-600 font-medium truncate">Delivered</span>
     </div>
 
-    <!-- Evening (only when dual) -->
-    <div id="milkmanCardEveningBlock" class="hidden-force min-w-0 leading-tight pt-1 border-t border-dashed border-slate-200">
-      <div id="milkmanCardEveningName" class="text-[9.5px] font-extrabold text-slate-800 truncate">🌇 --</div>
-      <div id="milkmanCardEveningPhone" class="text-[8.5px] font-semibold text-indigo-700 truncate">--</div>
+    <div class="flex-1 min-w-0 bg-white border border-rose-200 rounded-xl p-1.5 shadow-xs flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-0.5">
+        <span class="text-[9px] font-semibold text-slate-500 truncate">ఆపినవి</span>
+        <i class="ph-fill ph-x-circle text-rose-600 text-[10px] shrink-0"></i>
+      </div>
+      <div class="my-auto pt-1 flex items-baseline gap-0.5">
+        <span id="skippedDaysCount" class="text-sm font-bold text-slate-800 leading-none">0</span>
+        <span class="text-[7.5px] text-slate-400">రోజులు</span>
+      </div>
+      <span class="mt-0.5 text-[7.5px] text-rose-600 font-medium truncate">Skipped</span>
     </div>
+
+    <button type="button" onclick="openMilkmanModal()" class="w-[108px] shrink-0 bg-white border border-sky-200 hover:bg-sky-50/70 active:scale-95 transition-all rounded-xl p-1.5 shadow-xs text-left flex flex-col justify-between overflow-hidden">
+      <!-- Top: పాలబ్బాయి + Avatars -->
+      <div class="flex items-center justify-between w-full gap-0.5 pb-1 border-b border-slate-100">
+        <span class="text-[9px] font-extrabold text-sky-700 truncate">పాలబ్బాయి</span>
+        <div class="flex items-center gap-0.5 shrink-0">
+          <span class="w-4 h-4 rounded-full overflow-hidden bg-amber-100 text-amber-800 border border-amber-200 flex items-center justify-center">
+            <img id="milkmanCardAvatarImg" src="" alt="Morning Milkman" class="hidden-force w-full h-full object-cover">
+            <i id="milkmanCardAvatarIcon" class="ph-fill ph-user-circle text-[10px]"></i>
+          </span>
+          <span id="milkmanCardEvAvatarWrap" class="hidden-force w-4 h-4 rounded-full overflow-hidden bg-indigo-100 text-indigo-800 border border-indigo-200 flex items-center justify-center">
+            <img id="milkmanCardEvAvatarImg" src="" alt="Evening Milkman" class="hidden-force w-full h-full object-cover">
+            <i id="milkmanCardEvAvatarIcon" class="ph-fill ph-user-circle text-[10px]"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Body: Stacked Morning & Evening -->
+      <div id="milkmanCardStackedBody" class="mt-1 w-full min-w-0 space-y-1">
+        <div id="milkmanCardMorningBlock" class="min-w-0 leading-tight">
+          <div id="milkmanCardMorningName" class="text-[9px] font-extrabold text-slate-800 truncate">నంబర్ సేవ్</div>
+          <div id="milkmanCardMorningPhone" class="text-[8px] font-semibold text-sky-700 truncate">Add Milkman</div>
+        </div>
+
+        <div id="milkmanCardEveningBlock" class="hidden-force min-w-0 leading-tight pt-1 border-t border-dashed border-slate-200">
+          <div id="milkmanCardEveningName" class="text-[9px] font-extrabold text-slate-800 truncate">🌇 --</div>
+          <div id="milkmanCardEveningPhone" class="text-[8px] font-semibold text-indigo-700 truncate">--</div>
+        </div>
+      </div>
+    </button>
   </div>
-</button>
-
-        </section>
+</section>
 
         <section class="bg-white border border-slate-200 rounded-2xl p-3 shadow-2xs space-y-2">
           <div class="flex items-center justify-between gap-2">
